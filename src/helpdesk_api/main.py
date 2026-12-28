@@ -68,12 +68,19 @@ def create_app(*, enable_lifespan: bool = True) -> FastAPI:
         version=settings.app_version,
         description=(
             "API RESTful para gestión de Help Desk y mantenimiento de computadores "
-            "e impresoras.\n\n"
-            "### Autenticación en Swagger UI\n"
-            "1. Haz clic en el botón **Authorize** (arriba a la derecha).\n"
-            "2. Ingresa tu correo corporativo en `username` y tu contraseña en `password`.\n"
-            "3. Prueba endpoints protegidos y valida respuestas `200`, `201`, `401`, `403`, "
-            "`404`, `409` y `422`."
+            "e impresoras (ESM Soluciones — `api.esmsoluciones.lat`).\n\n"
+            "### Autenticación y flujo de validación en Swagger UI\n"
+            "1. Haz clic en **Authorize** (arriba a la derecha) e ingresa tu correo "
+            "corporativo y contraseña.\n"
+            "2. Ya autenticado, consulta `GET /api/v1/clients/9999` para verificar `404` "
+            "(cliente inexistente).\n"
+            "3. Cierra sesión en **Authorize → Logout** y repite la consulta para validar "
+            "`401` (sin token JWT).\n"
+            "4. Respuestas cubiertas por la API y las **8 pruebas automatizadas**: "
+            "`200`, `201`, `204`, `401`, `403`, `404`, `409` y `422`.\n\n"
+            "### Seguridad\n"
+            "Sin credenciales expuestas en la documentación pública; las cuentas técnicas "
+            "exigen cambio de clave temporal en su primer inicio de sesión."
         ),
         openapi_tags=OPENAPI_TAGS,
         lifespan=lifespan if enable_lifespan else None,
